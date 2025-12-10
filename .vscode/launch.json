@@ -1,0 +1,25 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run Main",
+            "request": "launch",
+            "mainClass": "se1.Main",
+            "projectName": "ordering-system",
+            "args": []
+        },
+        {
+            "type": "java",
+            "name": "Run Tests",
+            "request": "launch",
+            "mainClass": "org.junit.platform.console.ConsoleLauncher",
+            "projectName": "ordering-system",
+            "args": [
+                "--class-path",
+                "target/classes:target/test-classes:libs/*",
+                "--scan-class-path"
+            ]
+        }
+    ]
+}
