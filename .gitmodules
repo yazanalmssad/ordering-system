@@ -1,0 +1,9 @@
+[submodule ".env"]
+	path = .env
+	url = https://github.com/sgra64/se1-env.git
+[submodule ".vscode"]
+	path = .vscode
+	url = https://github.com/sgra64/se1-vscode.git
+[submodule "libs"]
+	path = libs
+	url = https://github.com/sgra64/se1-libs.git
