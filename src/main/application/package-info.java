@@ -1,6 +1,6 @@
 /**
- * The {@link application} package includes classes with a {@code main()} -
- * method executable by the Java VM.
+ * The {@link application} package includes classes to start the application
+ * with {@code main()} - methods.
  *
  * @version <code style=color:green>{@value application.package_info#Version}</code>
  * @author <code style=color:blue>{@value application.package_info#Author}</code>
@@ -9,8 +9,8 @@ package application;
 
 
 /**
- * Class {@code package_info} of the {@link application} package provides
- * global static variables used in <i>Javadoc</i>.
+ * Class {@code package_info} defines global static variables used in
+ * <i>Javadoc</i>.
  */
 class package_info {
 
