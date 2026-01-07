@@ -7,19 +7,11 @@ public interface Calculator {
 
     /**
      * Create new {@link Calculator} for {@link Pricing}.
-     * @param pricing {@link Pricing} on which {@link Calculator} is based
      * @return new {@link Calculator} instance
      */
     public static Calculator create() {
-        // 
-        // @TODO: replace with instance of {@link Calculator} implementation class
-        return new Calculator() {
-
-            @Override
-            public long includedVAT(long grossValue, double rate) {
-                return 0L;
-            }
-        };
+        // WICHTIG: Hier muss deine echte Implementierung zurückgegeben werden!
+        return new CalculatorImpl();
     }
 
     /**
