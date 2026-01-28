@@ -53,17 +53,49 @@ import datamodel.Order;
  * +------------+--------------------+-------+----------+------------------------+
  * 
  * Orders:
- * +------------+----------------------------+----------+------------------------+
- * | ORDER-ID   | CUSTOMER                   |  CUST-ID |                  ITEMS |
- * +------------+----------------------------+----------+------------------------+
- * | 8592356245 | Meyer, Eric                |      100 |                      4 |
- * | 3563561357 | Bayer, Anne                |      101 |                      2 |
- * | 5234968294 | Meyer, Eric                |      100 |                      1 |
- * | 6135735635 | Blumenfeld, Nadine-Ulla    |      103 |                      3 |
- * | 6173043537 | Neumann, Lena              |      105 |                      2 |
- * | 7372561535 | Meyer, Eric                |      100 |                      2 |
- * | 4450305661 | Meyer, Eric                |      100 |                      3 |
- * +------------+----------------------------+----------+------------------------+
+ * +-------------------------------+---------+----------+----------+-------------+
+ * | ORDER                         |    MwSt*|    Preis |     MwSt |      Gesamt |
+ * +-------------------------------+---------+----------+----------+-------------+
+ * | OID:8592356245, CID:100       |         |          |          |             |
+ * | Eric Meyer                    |         |          |          |             |
+ * | - 4 Teller, 4x 6.49€          |    4.14 |    25.96 |          |             |
+ * | - 8 Becher, 8x 1.49€          |    1.90 |    11.92 |          |             |
+ * | - 1 Buch "OOP", 1x 79.95€     |    5.23*|    79.95 |          |             |
+ * | - 4 Tasse, 4x 2.99€           |    1.91 |    11.96 |    13.18 |  129.79 EUR |
+ * +-------------------------------+---------+----------+----------+-------------+
+ * | OID:3563561357, CID:101       |         |          |          |             |
+ * | Anne Bayer                    |         |          |          |             |
+ * | - 2 Teller, 2x 6.49€          |    2.07 |    12.98 |          |             |
+ * | - 2 Tasse, 2x 2.99€           |    0.95 |     5.98 |     3.02 |   18.96 EUR |
+ * +-------------------------------+---------+----------+----------+-------------+
+ * | OID:5234968294, CID:100       |         |          |          |             |
+ * | Eric Meyer                    |         |          |          |             |
+ * | - 1 Kanne, 1x 19.99€          |    3.19 |    19.99 |     3.19 |   19.99 EUR |
+ * +-------------------------------+---------+----------+----------+-------------+
+ * | OID:6135735635, CID:103       |         |          |          |             |
+ * | Nadine-Ulla Blumenfeld        |         |          |          |             |
+ * | - 12 Teller, 12x 6.49€        |   12.43 |    77.88 |          |             |
+ * | - 1 Buch "Java", 1x 49.90€    |    3.26*|    49.90 |          |             |
+ * | - 1 Buch "OOP", 1x 79.95€     |    5.23*|    79.95 |    20.92 |  207.73 EUR |
+ * +-------------------------------+---------+----------+----------+-------------+
+ * | OID:6173043537, CID:105       |         |          |          |             |
+ * | Lena Neumann                  |         |          |          |             |
+ * | - 1 Buch "Java", 1x 49.90€    |    3.26*|    49.90 |          |             |
+ * | - 1 Fahrradkarte, 1x 6.95€    |    0.45*|     6.95 |     3.71 |   56.85 EUR |
+ * +-------------------------------+---------+----------+----------+-------------+
+ * | OID:7372561535, CID:100       |         |          |          |             |
+ * | Eric Meyer                    |         |          |          |             |
+ * | - 1 Fahrradhelm, 1x 169.00€   |   26.98 |   169.00 |          |             |
+ * | - 1 Fahrradkarte, 1x 6.95€    |    0.45*|     6.95 |    27.43 |  175.95 EUR |
+ * +-------------------------------+---------+----------+----------+-------------+
+ * | OID:4450305661, CID:100       |         |          |          |             |
+ * | Eric Meyer                    |         |          |          |             |
+ * | - 3 Tasse, 3x 2.99€           |    1.43 |     8.97 |          |             |
+ * | - 3 Becher, 3x 1.49€          |    0.71 |     4.47 |          |             |
+ * | - 1 Kanne, 1x 19.99€          |    3.19 |    19.99 |     5.33 |   33.43 EUR |
+ * +-------------------------------+---------+----------+----------+-------------+
+ *                                             Gesamt: |    76.78 |  642.70 EUR |
+ *                                                     +==========+=============+
  * </pre>
  */
 public class RunDatamodelDemo implements Runnable {
@@ -371,17 +403,49 @@ public class RunDatamodelDemo implements Runnable {
      * TableFormatter used to format a table of {@link Order} objects.
      * <pre>
      * Orders:
-     * +------------+----------------------------+----------+------------------------+
-     * | ORDER-ID   | CUSTOMER                   |  CUST-ID |                  ITEMS |
-     * +------------+----------------------------+----------+------------------------+
-     * | 8592356245 | Meyer, Eric                |      100 |                      4 |
-     * | 3563561357 | Bayer, Anne                |      101 |                      2 |
-     * | 5234968294 | Meyer, Eric                |      100 |                      1 |
-     * | 6135735635 | Blumenfeld, Nadine-Ulla    |      103 |                      3 |
-     * | 6173043537 | Neumann, Lena              |      105 |                      2 |
-     * | 7372561535 | Meyer, Eric                |      100 |                      2 |
-     * | 4450305661 | Meyer, Eric                |      100 |                      3 |
-     * +------------+----------------------------+----------+------------------------+
+     * +-------------------------------+---------+----------+----------+-------------+
+     * | ORDER                         |    MwSt*|    Preis |     MwSt |      Gesamt |
+     * +-------------------------------+---------+----------+----------+-------------+
+     * | OID:8592356245, CID:100       |         |          |          |             |
+     * | Eric Meyer                    |         |          |          |             |
+     * | - 4 Teller, 4x 6.49€          |    4.14 |    25.96 |          |             |
+     * | - 8 Becher, 8x 1.49€          |    1.90 |    11.92 |          |             |
+     * | - 1 Buch "OOP", 1x 79.95€     |    5.23*|    79.95 |          |             |
+     * | - 4 Tasse, 4x 2.99€           |    1.91 |    11.96 |    13.18 |  129.79 EUR |
+     * +-------------------------------+---------+----------+----------+-------------+
+     * | OID:3563561357, CID:101       |         |          |          |             |
+     * | Anne Bayer                    |         |          |          |             |
+     * | - 2 Teller, 2x 6.49€          |    2.07 |    12.98 |          |             |
+     * | - 2 Tasse, 2x 2.99€           |    0.95 |     5.98 |     3.02 |   18.96 EUR |
+     * +-------------------------------+---------+----------+----------+-------------+
+     * | OID:5234968294, CID:100       |         |          |          |             |
+     * | Eric Meyer                    |         |          |          |             |
+     * | - 1 Kanne, 1x 19.99€          |    3.19 |    19.99 |     3.19 |   19.99 EUR |
+     * +-------------------------------+---------+----------+----------+-------------+
+     * | OID:6135735635, CID:103       |         |          |          |             |
+     * | Nadine-Ulla Blumenfeld        |         |          |          |             |
+     * | - 12 Teller, 12x 6.49€        |   12.43 |    77.88 |          |             |
+     * | - 1 Buch "Java", 1x 49.90€    |    3.26*|    49.90 |          |             |
+     * | - 1 Buch "OOP", 1x 79.95€     |    5.23*|    79.95 |    20.92 |  207.73 EUR |
+     * +-------------------------------+---------+----------+----------+-------------+
+     * | OID:6173043537, CID:105       |         |          |          |             |
+     * | Lena Neumann                  |         |          |          |             |
+     * | - 1 Buch "Java", 1x 49.90€    |    3.26*|    49.90 |          |             |
+     * | - 1 Fahrradkarte, 1x 6.95€    |    0.45*|     6.95 |     3.71 |   56.85 EUR |
+     * +-------------------------------+---------+----------+----------+-------------+
+     * | OID:7372561535, CID:100       |         |          |          |             |
+     * | Eric Meyer                    |         |          |          |             |
+     * | - 1 Fahrradhelm, 1x 169.00€   |   26.98 |   169.00 |          |             |
+     * | - 1 Fahrradkarte, 1x 6.95€    |    0.45*|     6.95 |    27.43 |  175.95 EUR |
+     * +-------------------------------+---------+----------+----------+-------------+
+     * | OID:4450305661, CID:100       |         |          |          |             |
+     * | Eric Meyer                    |         |          |          |             |
+     * | - 3 Tasse, 3x 2.99€           |    1.43 |     8.97 |          |             |
+     * | - 3 Becher, 3x 1.49€          |    0.71 |     4.47 |          |             |
+     * | - 1 Kanne, 1x 19.99€          |    3.19 |    19.99 |     5.33 |   33.43 EUR |
+     * +-------------------------------+---------+----------+----------+-------------+
+     *                                             Gesamt: |    76.78 |  642.70 EUR |
+     *                                                     +==========+=============+
      * </pre>
      * 
      * TableFormatter used to format a table of {@link Order} objects.
@@ -389,24 +453,48 @@ public class RunDatamodelDemo implements Runnable {
     private final TableFormatter orderTableFormatter =
         TableFormatter.builder()
             // 
-            .columns("| ORDER-ID | CUSTOMER | CUST-ID | ITEMS |")
-            .widths(12, 28, 10, 24)
-            .alignments("LLRR")
+            .columns("| ORDER | MwSt*| Preis | MwSt | Gesamt |")
+            .widths(31, 9, 10, 10, 13)
+            .alignments("LRRRR")
             // 
-            .rowMapper(Order.class, orderRowMapper())
+            .multiRowMapper(Order.class, orderMultiRowMapper())
             // 
             .build();
 
     /**
      * Multi-row mapper maps an {@link Order} object to multiple table rows.
      */
-    private final Function<Order, String[]> orderRowMapper() {
+    private final Function<Order, String[][]> orderMultiRowMapper() {
         return order -> {
-            var id = Long.toString(order.id());
-            var customerName = String.format("%s, %s", order.customer().getName(), order.customer().getFirstNames());
-            var customerId = Long.toString(order.customer().getId());
-            var items = Integer.toString(order.items().size());
-            return new String[] {id, customerName, customerId, items};
+            if(order == null) {
+                return new String[0][];
+            }
+            List<String[]> rows = new ArrayList<>();
+            var customer = order.customer();
+            var header = String.format("OID:%d, CID:%d", order.id(), customer.getId());
+            var customerName = String.format("%s %s", customer.getFirstNames(), customer.getName());
+            rows.add(new String[] {header, " ", " ", " ", " "});
+            rows.add(new String[] {customerName, " ", " ", " ", " "});
+            long totalVat = 0L;
+            long totalGross = 0L;
+            for(var item : order.items()) {
+                var article = item.article();
+                int units = item.unitsOrdered();
+                long unitPrice = article.unit_price();
+                long gross = unitPrice * units;
+                boolean reduced = article.reduced_VAT();
+                double rate = reduced ? 0.07 : 0.19;
+                long vat = calcuator.includedVAT(gross, rate);
+                totalVat += vat;
+                totalGross += gross;
+                var unitPriceFmt = fmtPrice(unitPrice, Currency.EUR, 1);
+                var itemDesc = String.format("- %d %s, %dx %s", units, article.description(), units, unitPriceFmt);
+                var vatFmt = fmtDecimal(vat, 2) + (reduced ? "*" : "");
+                var grossFmt = fmtDecimal(gross, 2);
+                rows.add(new String[] {itemDesc, vatFmt, grossFmt, " ", " "});
+            }
+            rows.add(new String[] {" ", " ", " ", fmtDecimal(totalVat, 2), fmtPrice(totalGross, Currency.EUR, 1)});
+            return rows.toArray(new String[0][]);
         };
     }
 
@@ -421,10 +509,35 @@ public class RunDatamodelDemo implements Runnable {
             .header();
         // 
         orders.forEach(order -> {
-            otf.row(order);
+            otf.row(order, true);
         });
         // 
-        otf.line().print(System.out);
+        long totalVat = 0L;
+        long totalGross = 0L;
+        for(var order : orders) {
+            long[] totals = computeOrderTotals(order);
+            totalVat += totals[0];
+            totalGross += totals[1];
+        }
+        otf.row(new String[] {"", "", "{R }Gesamt:", "{R}" + fmtDecimal(totalVat, 2), "{R}" + fmtPrice(totalGross, Currency.EUR, 1)})
+            .row(new String[] {"", "", "", "{===}", "{===}"})
+            .print(System.out);
+    }
+
+    private long[] computeOrderTotals(Order order) {
+        long totalVat = 0L;
+        long totalGross = 0L;
+        if(order != null) {
+            for(var item : order.items()) {
+                var article = item.article();
+                long gross = article.unit_price() * item.unitsOrdered();
+                double rate = article.reduced_VAT() ? 0.07 : 0.19;
+                long vat = calcuator.includedVAT(gross, rate);
+                totalVat += vat;
+                totalGross += gross;
+            }
+        }
+        return new long[] {totalVat, totalGross};
     }
 
 

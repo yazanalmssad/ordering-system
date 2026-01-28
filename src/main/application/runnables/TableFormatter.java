@@ -5,9 +5,6 @@ import java.util.*;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 
-import lombok.*;
-import lombok.experimental.Accessors;
-
 /**
  * Formatter for tablular content. Content can be fitted into a table
  * with header, separator lines and content rows.
@@ -50,10 +47,8 @@ import lombok.experimental.Accessors;
  *    .footer()
  *    .print(System.out);
  * </pre>
- * Uses {@code lombok's @Builder} pattern.
+ * Uses a builder pattern.
  */
-@Builder
-@AllArgsConstructor
 public class TableFormatter {
 
     /**
@@ -90,6 +85,23 @@ public class TableFormatter {
      * Internal buffer to collect formatted table content.
      */
     private final StringBuilder sb = new StringBuilder();
+
+    TableFormatter(List<Column> columns, Map<Class<?>, Function<Object, String[]>> rowMappers,
+        Map<Class<?>, Function<Object, String[][]>> multiRowMappers)
+    {
+        this.columns = columns;
+        this.rowMappers = rowMappers;
+        this.multiRowMappers = multiRowMappers;
+    }
+
+    /**
+     * Static method to create {@link TableFormatterBuilder} object that
+     * constructs (builds) a {@link TableFormatter} object in multiple steps.
+     * @return {@link TableFormatterBuilder} object
+     */
+    public static TableFormatterBuilder builder() {
+        return new TableFormatterBuilder();
+    }
 
 
     /**
@@ -279,21 +291,41 @@ public class TableFormatter {
     /**
      * Inner class that describes a column (column specification).
      */
-    @Getter
-    @AllArgsConstructor
-    @Accessors(fluent=true, chain=true)
-    @ToString
     private static class Column {
         int i; char sep; String fill; String label; int lmarg; int rmarg;
-        @Setter int width;
-        @Setter char orientation;
-        // 
+        int width; char orientation;
+
+        Column(int i, char sep, String fill, String label, int lmarg, int rmarg,
+            int width, char orientation)
+        {
+            this.i = i;
+            this.sep = sep;
+            this.fill = fill;
+            this.label = label;
+            this.lmarg = lmarg;
+            this.rmarg = rmarg;
+            this.width = width;
+            this.orientation = orientation;
+        }
+
         Column(int i, char sep, String label) {
             this(i, sep, label.trim().isEmpty()? " " : "-", label.trim(),   // fill, label
                 label.length() - label.replaceAll("^\s+", "").length(),     // lmarg
                 label.length() - label.replaceAll("\s+$", "").length(),     // rmarg
                 label.length(), 'L');                                       // orientation
         }
+
+        int i() { return i; }
+        char sep() { return sep; }
+        String fill() { return fill; }
+        String label() { return label; }
+        int lmarg() { return lmarg; }
+        int rmarg() { return rmarg; }
+        int width() { return width; }
+        char orientation() { return orientation; }
+
+        void width(int width) { this.width = width; }
+        void orientation(char orientation) { this.orientation = orientation; }
     };
 
     /**
@@ -392,6 +424,14 @@ public class TableFormatter {
                 this.multiRowMappers.put(typeToMap, (Function<Object, String[][]>) mapper);
             }
             return this;
+        }
+
+        /**
+         * Method that finalizes build-steps and constructs {@link TableFormatter} object.
+         * @return {@link TableFormatter} instance
+         */
+        public TableFormatter build() {
+            return new TableFormatter(this.columns, this.rowMappers, this.multiRowMappers);
         }
     }
 

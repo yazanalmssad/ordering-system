@@ -47,10 +47,9 @@ public class RunCustomerDemo implements Runnable {
     /**
      * Method to run the application.
      * @param context {@link ApplicationContext} instance
-     * @return chainable self-reference
      */
     @Override
-    public Runnable run(ApplicationContext context) {
+    public void run(ApplicationContext context) {
 
         final Customer eric = new Customer("Eric Meyer")
             .setId(100L)
@@ -91,7 +90,6 @@ public class RunCustomerDemo implements Runnable {
             .footer()
             .print(System.out);
         // 
-        return this;
     }
 
 
@@ -148,3 +146,5 @@ public class RunCustomerDemo implements Runnable {
         };
     }
 }
+
+
